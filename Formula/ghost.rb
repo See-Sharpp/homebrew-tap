@@ -26,7 +26,14 @@ class Ghost < Formula
   end
 
   def install
-    bin.install "ghost"
+    libexec.install "ghost"
+
+    (bin/"ghost").write <<~SH
+      #!/bin/sh
+      exec /usr/bin/sudo "#{libexec}/ghost" "$@"
+    SH
+
+    chmod 0755, bin/"ghost"
   end
 
   test do
